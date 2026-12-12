@@ -1,12 +1,12 @@
 with open('Day9/input.txt') as file:
     mainboard = [list(line.strip()) for line in file]
 
-# mainboard = [['.', '.', '.', '#', '.', '.'],
-#              ['.', '.', '.', '.', '.', '.'],
-#              ['F', '.', '.', '.', 'F', '.'],
-#              ['L', '.', '.', '7', '.', '.'],
-#              ['.', '.', '.', '.', '.', '.'],
-#              ['.', '.', '.', '#', '.', '.']]
+mainboard = [['.', '.', '.', '#', '.', '.'],
+             ['.', '.', '.', '.', '.', '.'],
+             ['F', '.', '.', '.', 'F', '.'],
+             ['L', '.', '.', '7', '.', '.'],
+             ['.', '.', '.', '.', '.', '.'],
+             ['.', '.', '.', '#', '.', '.']]
 
 directions = [(-1, 0), (0, -1), (1, 0), (0, 1)]
 rows = len(mainboard)
@@ -131,3 +131,70 @@ def checkTime():
     return totalTime
 
 print("Task 1: ", checkTime())
+
+#Top, Left, Bottom, Right 
+connections = {"F": [False, False, True, True],
+               "J": [True, True, False, False],
+               "|": [True, False, True, False],
+               "-": [False, True, False, True],
+               "7": [False, True, True, False],
+               "L": [True, False, False, True],
+               "#": [False, False, False, False]}
+
+def validPiece(r, c, piece):
+    if (r == 0 and connections[piece][0]) or (r > 0 and connections[piece][0] != connections[mainboard[r - 1][c]][2]):
+        return False
+
+    if (c == 0 and connections[piece][1]) or (c > 0 and connections[piece][1] != connections[mainboard[r][c - 1]][3]):
+        return False
+
+    if (r + 1 == rows and connections[piece][2]) or (r + 1 < rows and mainboard[r + 1][c] != '.' and connections[piece][2] != connections[mainboard[r + 1][c]][0]):
+        return False
+
+    if (c + 1 == cols and connections[piece][3]) or (c + 1 < cols and mainboard[r][c + 1] != '.' and connections[piece][3] != connections[mainboard[r][c + 1]][1]):
+        return False
+
+    return True
+
+pieces = ["F", "L", "7", "-", "|", "J"]
+
+def backtrack(r, c):
+    
+    if r == rows:
+        return True 
+
+    found = False
+    
+    if mainboard[r][c] != '.':
+        # move to next step
+        if c + 1 == cols:
+            found = backtrack(r + 1, 0)
+        else:
+            found = backtrack(r, c + 1)
+
+        return found
+
+    print(mainboard)
+
+    
+    for p in pieces:
+        if validPiece(r, c, p):
+            mainboard[r][c] = p
+            if c + 1 == cols:
+                found = backtrack(r + 1, 0)
+
+            else:
+                found = backtrack(r, c + 1)
+
+            mainboard[r][c] = '.'
+
+            if found:
+                mainboard[r][c] = p
+                break
+
+    
+    mainboard[r][c] = '.'
+    return False
+
+backtrack(0, 0)
+#print(mainboard)
