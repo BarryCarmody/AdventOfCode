@@ -1,12 +1,6 @@
 with open('Day9/input.txt') as file:
     mainboard = [list(line.strip()) for line in file]
 
-mainboard = [['.', '.', '.', '#', '.', '.'],
-             ['.', '.', '.', '.', '.', '.'],
-             ['F', '.', '.', '.', 'F', '.'],
-             ['L', '.', '.', '7', '.', '.'],
-             ['.', '.', '.', '.', '.', '.'],
-             ['.', '.', '.', '#', '.', '.']]
 
 directions = [(-1, 0), (0, -1), (1, 0), (0, 1)]
 rows = len(mainboard)
@@ -46,9 +40,6 @@ def checkKnowable(row, col):
 
     
     if points != 0:
-        # if points == 1:
-        #     print(mainboard)
-        #     print(row, col)
         mainboard[row][col] = incMap[points]
         if row > 0 and mainboard[row - 1][col] == ".":
             checkAdjacent(row - 1, col)
@@ -132,6 +123,12 @@ def checkTime():
 
 print("Task 1: ", checkTime())
 
+hashCount = 0
+for r in range(rows):
+    for c in range(cols):
+        if mainboard[r][c] == '#':
+            hashCount += 1
+
 #Top, Left, Bottom, Right 
 connections = {"F": [False, False, True, True],
                "J": [True, True, False, False],
@@ -158,9 +155,33 @@ def validPiece(r, c, piece):
 
 pieces = ["F", "L", "7", "-", "|", "J"]
 
+visited = set()
+
+def step(r, c):
+    for i, con in enumerate(connections[mainboard[r][c]]):
+        if con:
+            tr, tc = r + directions[i][0], c + directions[i][1]
+            if (tr, tc) not in visited:
+                visited.add((tr, tc))
+                step(tr, tc, (i + 2) % 4)
+
+def checkLoop():
+    global visited
+    visited.add((0,0))
+    for i, con in enumerate(connections[mainboard[0][0]]):
+        if con:
+            step(0, 0, i)
+            break
+
+    return (len(visited) == (rows * cols) - hashCount)
+
+
 def backtrack(r, c):
-    
+    global visited
     if r == rows:
+        visited = set()
+        if checkLoop():
+            print("Task 2: ", checkTime())
         return True 
 
     found = False
@@ -173,8 +194,6 @@ def backtrack(r, c):
             found = backtrack(r, c + 1)
 
         return found
-
-    print(mainboard)
 
     
     for p in pieces:
@@ -197,4 +216,3 @@ def backtrack(r, c):
     return False
 
 backtrack(0, 0)
-#print(mainboard)
