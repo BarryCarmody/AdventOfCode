@@ -1,3 +1,5 @@
+from pathlib import Path
+
 #Microwave operations
 def append(input: int, toAppend: int):
     return input*10 + toAppend
@@ -35,7 +37,7 @@ def backspace(input: int):
 
 #Process Input
 
-with open("2026/Day5/input.txt") as file:
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     for line in file:
         buttons = line.strip().split(" ")
 

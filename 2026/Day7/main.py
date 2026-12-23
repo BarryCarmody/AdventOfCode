@@ -1,6 +1,8 @@
+from pathlib import Path
+
 instructions = {}
 
-with open('2026/Day7/input.txt') as file:
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     for line in file:
         line = line.split()
         instructions[line[0]] = line[1:]
@@ -142,7 +144,7 @@ def extractInstructions(line):
         modInstructions[end2].append([2, "end", focus, end1])
 
 
-with open('2026/Day7/input.txt') as file:
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     for line in file:
         extractInstructions(line)
 

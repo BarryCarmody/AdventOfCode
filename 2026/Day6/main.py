@@ -1,3 +1,5 @@
+from pathlib import Path
+
 adjacent = {}
 
 def addConnection(l1:str, l2:str):
@@ -11,7 +13,7 @@ def addConnection(l1:str, l2:str):
     adjacent[l2].append(l1)
 
 
-with open('2026/Day6/input.txt') as file:
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     for line in file:
         line = line.strip()
         line = line.split('-')

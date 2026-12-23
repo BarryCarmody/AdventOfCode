@@ -1,4 +1,6 @@
-with open("2026/Day2/input.txt") as file:
+from pathlib import Path
+
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     for line in file:
         instructions = line.strip()
 

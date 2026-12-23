@@ -1,4 +1,6 @@
-with open("2026/Day3/input.txt") as file:
+from pathlib import Path
+
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     grid = [list(line.strip()) for line in file]
 
 squares = 0

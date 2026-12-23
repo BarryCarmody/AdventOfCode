@@ -1,4 +1,6 @@
-with open("2026/Day4/input.txt") as file:
+from pathlib import Path
+
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     barcodes = [line.strip() for line in file]
 
 
@@ -32,7 +34,7 @@ print("Task 1: ", requiredInstructions)
 
 masterBarcode = ""
 
-with open("2026/Day4/input.txt") as file:
+with open(Path(__file__).resolve().parent / "input.txt") as file:
     for line in file:
         masterBarcode += line.strip()
 
