@@ -1,4 +1,4 @@
-with open("Day3/input.txt") as file:
+with open("2026/Day3/input.txt") as file:
     grid = [list(line.strip()) for line in file]
 
 squares = 0

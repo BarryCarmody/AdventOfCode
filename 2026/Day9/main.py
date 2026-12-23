@@ -1,4 +1,4 @@
-with open('Day9/input.txt') as file:
+with open('2026/Day9/input.txt') as file:
     mainboard = [list(line.strip()) for line in file]
 
 

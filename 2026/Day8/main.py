@@ -1,4 +1,4 @@
-with open('Day8/input.txt') as file:
+with open('2026/Day8/input.txt') as file:
     for line in file:
         if "Seed:" in line:
             seed = line.strip().split()[-1]

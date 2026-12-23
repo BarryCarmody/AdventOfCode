@@ -35,7 +35,7 @@ def backspace(input: int):
 
 #Process Input
 
-with open("Day5/input.txt") as file:
+with open("2026/Day5/input.txt") as file:
     for line in file:
         buttons = line.strip().split(" ")
 

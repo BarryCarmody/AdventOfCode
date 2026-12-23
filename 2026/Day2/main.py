@@ -1,4 +1,4 @@
-with open("Day2/input.txt") as file:
+with open("2026/Day2/input.txt") as file:
     for line in file:
         instructions = line.strip()
 

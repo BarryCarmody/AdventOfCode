@@ -1,6 +1,6 @@
 occurences = {}
 
-with open("Day1/input.txt") as file:
+with open("2026/Day1/input.txt") as file:
     for numstring in file:
         n = int(numstring.strip())
 
