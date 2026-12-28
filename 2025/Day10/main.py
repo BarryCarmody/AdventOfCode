@@ -40,3 +40,6 @@ for inst in instructions:
         break
 
 print("Task 1: ", presses)
+
+for inst in instructions:
+    indicator, *wiring, joltage = inst.split()
