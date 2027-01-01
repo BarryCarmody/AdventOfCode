@@ -41,5 +41,40 @@ for inst in instructions:
 
 print("Task 1: ", presses)
 
+def valid(joltage, current):
+    for j, c in zip(joltage, current):
+        if c > j:
+            return False
+
+    return True
+
+total = 0
+forg = 0
+
 for inst in instructions:
+    forg += 1
     indicator, *wiring, joltage = inst.split()
+    joltage = list(map(int, joltage[1:-1].split(',')))
+    options = {tuple([0] * len(joltage)): 0}
+
+    for s in wiring:
+        s = [int(n) for n in s[1:-1].split(',')]
+        new_options = options.copy()
+        for o in options:
+            m = 0
+            while True:
+                m += 1
+                new_option = tuple(o[i] + m if i in s else o[i] for i in range(len(joltage)))
+                if valid(joltage, new_option):
+                    new_options[new_option] = min(new_options.get(new_option, float('inf')), options[o] + m)
+                else:
+                    break
+
+
+        options = new_options.copy()
+
+    if tuple(joltage) in new_options:
+        total += new_options[tuple(joltage)]
+
+
+print("Task 2: ", total)
